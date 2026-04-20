@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jake Reynolds | Elite Personal Coaching in LA</title>
+    
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --color-bg: #FFFFFF;
+            --color-bg-offset: #F4F4F5;
+            --color-bg-darker: #E4E4E7;
+            --color-accent: #E31837;
+            --color-accent-hover: #C1112A;
+            --color-text: #0D0D0D;
+            --color-text-muted: #52525B;
+            --color-white: #FFFFFF;
+            
+            --font-heading: 'Bebas Neue', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            
+            --space-sm: 1rem;
+            --space-md: 2.5rem;
+            --space-lg: 5rem;
+            --space-xl: 8rem;
+            
+            --transition: 0.3s ease;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+            color: var(--color-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-sm);
+        }
+
+        .section-pad {
+            padding: var(--space-xl) 0;
+        }
+
+        .text-accent {
+            color: var(--color-accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            padding: 1rem 3rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: 2px solid var(--color-accent);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-white);
+            color: var(--color-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-white);
+            color: var(--color-text);
+            border-color: var(--color-white);
+        }
+        
+        .btn-outline-dark {
+            background-color: transparent;
+            border-color: var(--color-text);
+            color: var(--color-text);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--color-text);
+            color: var(--color-white);
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color var(--transition), padding var(--transition), border-color var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+
+        /* Hero text is white, so nav needs to be readable initially */
+        header.transparent {
+            color: var(--color-white);
+        }
+        header.transparent .logo svg { stroke: var(--color-white); fill: var(--color-white); }
+        
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom-color: var(--color-bg-darker);
+            color: var(--color-text);
+        }
+        header.scrolled .logo svg { stroke: var(--color-accent); fill: var(--color-accent); }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1001; 
+        }
+
+        .desktop-nav {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .desktop-nav a:not(.btn):hover {
+            color: var(--color-accent);
+        }
+
+        /* Mobile Menu */
+        .mobile-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+            z-index: 1000;
+            color: var(--color-text);
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a:not(.text-accent):hover {
+            color: var(--color-accent);
+        }
+
+        @media(min-width: 992px) {
+            .mobile-btn { display: none; }
+            .desktop-nav { display: flex; }
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            color: var(--color-white); /* Keep hero text white against img */
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            z-index: -2;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--color-white);
+            font-size: clamp(4rem, 10vw, 8rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Featured Logos */
+        .featured-logos {
+            background-color: var(--color-bg-offset);
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--color-bg-darker);
+        }
+        
+        .featured-logos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .featured-logos-grid span {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-text-muted);
+            opacity: 0.6;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        @media(min-width: 768px) {
+            .featured-logos-grid { gap: 4rem; justify-content: space-between; }
+        }
+
+        /* Stats Bar */
+        .stats {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            padding: var(--space-md) 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            color: var(--color-white);
+            font-size: 4rem;
+            margin-bottom: 0px;
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        @media(min-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+            .stat-item { border-right: 2px solid rgba(255,255,255,0.2); }
+            .stat-item:last-child { border-right: none; }
+        }
+
+        /* Section Headers */
+        .sec-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sec-subtitle {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            margin-bottom: var(--space-lg);
+            max-width: 600px;
+        }
+
+        /* Programs */
+        .programs {
+            background-color: var(--color-bg);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .program-card {
+            background-color: var(--color-bg-offset);
+            padding: 3rem 2rem;
+            border: 1px solid var(--color-bg-darker);
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0%; height: 4px;
+            background-color: var(--color-accent);
+            transition: width var(--transition);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .program-card:hover::after {
+            width: 100%;
+        }
+
+        .program-icon {
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .program-card p {
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        @media(min-width: 768px) {
+            .programs-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Results */
+        .results {
+            background-color: var(--color-bg-offset);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .result-card {
+            background-color: var(--color-bg);
+            padding: 2.5rem;
+            border-left: 4px solid var(--color-accent);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .result-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card p {
+            color: var(--color-text-muted);
+        }
+
+        @media(min-width: 768px) {
+            .results-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* About */
+        .about {
+            background-color: var(--color-bg);
+        }
+
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            filter: grayscale(100%);
+            border: 1px solid var(--color-bg-darker);
+            transition: filter var(--transition);
+            border-radius: 4px;
+        }
+
+        .about-img:hover {
+            filter: grayscale(0%);
+        }
+
+        .about-content ul {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-content li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .about-content svg {
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        @media(min-width: 768px) {
+            .about-wrap { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--color-bg-offset);
+        }
+
+        .t-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .t-card {
+            background-color: var(--color-bg);
+            padding: 3rem 2rem;
+            position: relative;
+            border: 1px solid var(--color-bg-darker);
+            border-radius: 4px;
+        }
+        
+        .t-quote-icon {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            color: var(--color-bg-offset);
+            width: 80px; height: 80px;
+        }
+
+        .t-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .t-client {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .t-client img {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-bg-darker);
+        }
+
+        .t-client h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        @media(min-width: 992px) {
+            .t-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Pricing */
+        .pricing {
+            background-color: var(--color-bg);
+            text-align: center;
+        }
+        
+        .pricing .sec-subtitle {
+            margin-inline: auto;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+            text-align: left;
+        }
+
+        .price-card {
+            background-color: var(--color-bg-offset);
+            border: 1px solid var(--color-bg-darker);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+        }
+
+        .price-card.featured {
+            border-color: var(--color-accent);
+            background-color: var(--color-bg);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .price-name {
+            font-size: 2.5rem;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-card.featured .price-name {
+            color: var(--color-accent);
+        }
+
+        .price-val {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            line-height: 1;
+            color: var(--color-text);
+        }
+        
+        .price-val span {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            font-family: var(--font-body);
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 3rem;
+            flex-grow: 1;
+        }
+
+        .price-card li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-bg-darker);
+            color: var(--color-text-muted);
+        }
+
+        .price-card li:last-child {
+            border-bottom: none;
+        }
+
+        @media(min-width: 992px) {
+            .price-grid { grid-template-columns: repeat(3, 1fr); align-items: center; }
+            .price-card.featured { z-index: 10; }
+        }
+
+        /* FAQ */
+        .faq {
+            background-color: var(--color-bg-offset);
+        }
+
+        .faq-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--color-bg-darker);
+        }
+
+        .faq-item:first-child {
+            border-top: 1px solid var(--color-bg-darker);
+        }
+
+        .faq-btn {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .faq-btn svg {
+            color: var(--color-accent);
+            transition: transform var(--transition);
+        }
+
+        .faq-item.active .faq-btn svg {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-answer p {
+            padding-bottom: 1.5rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--color-bg);
+        }
+        
+        .contact-grid {
+            display: grid;
+            gap: 4rem;
+        }
+        
+        @media(min-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+        }
+
+        .contact-wrap {
+            background-color: var(--color-bg-offset);
+            padding: 3rem;
+            border: 1px solid var(--color-bg-darker);
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--color-text-muted);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-bg-darker);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .map-wrapper {
+            width: 100%;
+        }
+        
+        .map-wrapper iframe {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            display: block;
+        }
+
+        /* Instagram Feed grid */
+        .insta-feed {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            background-color: var(--color-bg);
+        }
+        
+        .insta-feed img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: grayscale(80%);
+            transition: filter var(--transition);
+        }
+        
+        .insta-feed img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: var(--color-white);
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: #1A1A1A;
+            border-radius: 50%;
+            color: var(--color-accent);
+            transition: background-color var(--transition);
+        }
+
+        .footer-social a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header" class="transparent">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="var(--color-white)" stroke="var(--color-white)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                JAKE REYNOLDS
+            </a>
+            
+            <nav class="desktop-nav">
+                <a href="#programs">Programs</a>
+                <a href="#results">Results</a>
+                <a href="#about">About</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact" class="btn">Start My Journey</a>
+            </nav>
+
+            <button class="mobile-btn" id="mobile-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <nav class="mobile-menu" id="mobile-menu">
+            <a href="#programs" class="mobile-link">Programs</a>
+            <a href="#results" class="mobile-link">Results</a>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#pricing" class="mobile-link">Pricing</a>
+            <a href="#contact" class="mobile-link text-accent">Start My Journey</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000&auto=format&fit=crop" alt="Gym training environment" class="hero-bg">
+            <div class="hero-overlay"></div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Stop Wishing.<br><span class="text-accent">Start Training.</span></h1>
+                    <p>High-performance coaching for those who are serious about transforming their body and unlocking their true athletic potential.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn">Start My Journey</a>
+                        <button class="btn btn-outline" onclick="alert('Video playing!')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Watch My Method (2 min)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured In (Logos) -->
+        <section class="featured-logos">
+            <div class="container featured-logos-grid" style="opacity: 0.5; filter: grayscale(100%);">
+                <span>Men's Health</span>
+                <span>GQ</span>
+                <span>Muscle & Fitness</span>
+                <span>Bodybuilding.com</span>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section class="stats">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h3>200+</h3>
+                    <p>Active Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>8</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3>94%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs -->
+        <section id="programs" class="section-pad programs">
+            <div class="container">
+                <h2 class="sec-title">Core <span class="text-accent">Programs</span></h2>
+                <p class="sec-subtitle">Specialized training protocols designed to strip fat, build dense muscle, and create lasting metabolic change.</p>
+                
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <svg class="program-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                        <h3>Weight Loss</h3>
+                        <p>A brutal but effective 12-week transformation protocol combining HIIT, strict nutritional gating, and metabolic conditioning.</p>
+                        <a href="#contact" class="text-accent" style="font-family:var(--font-heading); font-size: 1.2rem;">Apply Now &rarr;</a>
+                    </div>
+                    
+                    <div class="program-card">
+                        <svg class="program-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+                        <h3>Muscle Gain</h3>
+                        <p>Strict hypertrophy and strength programming to break through plateaus. Heavy lifting, calibrated volume, and optimized recovery.</p>
+                        <a href="#contact" class="text-accent" style="font-family:var(--font-heading); font-size: 1.2rem;">Apply Now &rarr;</a>
+                    </div>
+
+                    <div class="program-card">
+                        <svg class="program-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                        <h3>Online Coaching</h3>
+                        <p>Remote 1-on-1 coaching for dedicated individuals anywhere in the world. Includes app access, weekly video check-ins, and diet adjustments.</p>
+                        <a href="#contact" class="text-accent" style="font-family:var(--font-heading); font-size: 1.2rem;">Apply Now &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section id="results" class="section-pad results">
+            <div class="container">
+                <h2 class="sec-title">The <span class="text-accent">Results</span></h2>
+                <p class="sec-subtitle">The data speaks for itself. Real commitments driving actual physiological changes.</p>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3 class="text-accent">-32 lbs</h3>
+                        <p>Client lost 32 pounds of body fat in exactly 10 weeks while maintaining functional strength and mobility.</p>
+                    </div>
+                    <div class="result-card">
+                        <h3 class="text-accent">+18 lbs</h3>
+                        <p>Client gained 18 pounds of lean muscle mass in 12 weeks through an aggressive hypertrophy protocol.</p>
+                    </div>
+                    <div class="result-card">
+                        <h3 class="text-accent">45 yrs</h3>
+                        <p>Rehabilitated severe joint issues, allowing a 45-year-old client to successfully run their very first full marathon.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Jake -->
+        <section id="about" class="section-pad about">
+            <div class="container about-wrap">
+                <!-- Large Unsplash photo of fit male trainer in gym as requested -->
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1000&auto=format&fit=crop" alt="Jake Reynolds Coaching" class="about-img">
+                
+                <div class="about-content">
+                    <h2 class="sec-title">Meet <span class="text-accent">Jake</span></h2>
+                    <p style="font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">I started training at 19 because I was tired of being the slowest guy on the field. What started as a physical necessity evolved into an absolute obsession with human biomechanics and metabolic conditioning.</p>
+                    <p style="font-size: 1.1rem; color: var(--color-text-muted);">Today, I refuse to tolerate excuses. My programming isn't for everyone—it's demanding, intense, and requires total commitment. But if you trust the process, the results are mathematically guaranteed.</p>
+                    
+                    <ul>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            NASM Certified Personal Trainer
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            Former Division-1 College Athlete
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            200+ Documented Client Transformations
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section-pad testimonials">
+            <div class="container">
+                <h2 class="sec-title">Client <span class="text-accent">Feedback</span></h2>
+                <div class="t-grid">
+                    
+                    <div class="t-card">
+                        <svg class="t-quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <p class="t-text">"Jake's methodology is relentless. I dropped 32 pounds and completely reversed my pre-diabetic markers. It wasn't easy, but his online app and weekly check-ins kept me highly accountable."</p>
+                        <div class="t-client">
+                            <!-- White man avatar 60x60 -->
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=120&auto=format&fit=crop" alt="Mark Jenkins">
+                            <h4>Mark Jenkins</h4>
+                        </div>
+                    </div>
+
+                    <div class="t-card">
+                        <svg class="t-quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <p class="t-text">"I was stuck at the same bodyweight for two years. Jake rebuilt my lifting mechanics from the ground up and overhauled my macros. Gained 18lbs of solid muscle. Pure professional."</p>
+                        <div class="t-client">
+                            <!-- Hispanic man avatar 60x60 -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" alt="David Russo">
+                            <h4>David Russo</h4>
+                        </div>
+                    </div>
+
+                    <div class="t-card">
+                        <svg class="t-quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <p class="t-text">"I didn't think I could run a marathon at 45. The strength conditioning Jake provided prevented the usual knee injuries I struggled with. Outstanding coaching and deep knowledge."</p>
+                        <div class="t-client">
+                            <!-- Black woman avatar 60x60 -->
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1eb4ce?q=80&w=120&auto=format&fit=crop" alt="Sarah Connor">
+                            <h4>Sarah Connor</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="section-pad pricing">
+            <div class="container">
+                <h2 class="sec-title">Select Your <span class="text-accent">Tier</span></h2>
+                <p class="sec-subtitle">No hidden fees. Just serious coaching for serious individuals.</p>
+                
+                <div class="price-grid">
+                    <div class="price-card">
+                        <h3 class="price-name">Starter</h3>
+                        <div class="price-val">$97<span>/month</span></div>
+                        <ul>
+                            <li>Custom Training App Access</li>
+                            <li>Monthly Workout Updates</li>
+                            <li>Basic Macro Guidelines</li>
+                            <li>Community Group Access</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-dark" style="width: 100%; text-align: center;">Start My Journey</a>
+                    </div>
+                    
+                    <div class="price-card featured">
+                        <h3 class="price-name">Pro</h3>
+                        <div class="price-val text-accent">$197<span>/month</span></div>
+                        <ul>
+                            <li>Custom Training App Access</li>
+                            <li>Weekly Programming Adjustments</li>
+                            <li>Precise Macro Counting</li>
+                            <li>Video Form Reviews</li>
+                            <li>24/7 Email Support</li>
+                        </ul>
+                        <a href="#contact" class="btn" style="width: 100%; text-align: center;">Start My Journey</a>
+                    </div>
+
+                    <div class="price-card">
+                        <h3 class="price-name">Elite 1-on-1</h3>
+                        <div class="price-val">$497<span>/month</span></div>
+                        <ul>
+                            <li>In-Person LA Sessions Available</li>
+                            <li>Daily Accountability Checking</li>
+                            <li>Bloodwork & Hormone Analysis</li>
+                            <li>Direct Priority Phone Access</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-dark" style="width: 100%; text-align: center;">Start My Journey</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="section-pad faq">
+            <div class="container">
+                <h2 class="sec-title" style="text-align:center; margin-bottom: 3rem;">Frequently Asked <span class="text-accent">Questions</span></h2>
+                
+                <div class="faq-wrap">
+                    <div class="faq-item">
+                        <button class="faq-btn">
+                            How fast will I see results?
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>If you adhere strictly to the macros and programming, you will notice significant neurological strength adaptations within 2 weeks, and visible structural physical changes within 4 to 6 weeks.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-btn">
+                            Do I need a gym membership?
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>For the 'Muscle Gain' protocol, a standard commercial or home gym is absolutely required. For 'Weight Loss', I can program extremely effective full-body conditioning using just your bodyweight and minimal equipment like kettlebells.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-btn">
+                            What makes Jake different?
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>I rely purely on biomechanics, metabolic math, and accountability. There are no fad diets, no magic supplements, and definitely no generic PDF files. Every single protocol is heavily calibrated to your specific physiological data.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-btn">
+                            Is online coaching effective?
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. Providing you have the discipline to execute the plan. You receive the exact same protocols as my $497/month in-person clients. Video reviews allow me to fix your form with the same precision as if I were standing next to you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Maps Section -->
+        <section id="contact" class="section-pad contact">
+            <div class="container">
+                <h2 class="sec-title" style="text-align:center; margin-bottom: 3rem;">Ready To <span class="text-accent">Commit?</span></h2>
+                
+                <div class="contact-grid">
+                    <div class="contact-wrap">
+                        <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">Application Form</h3>
+                        <form onsubmit="event.preventDefault(); alert('Form submitted successfully!');">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Primary Goal</label>
+                                <select required>
+                                    <option value="" disabled selected>Select an objective</option>
+                                    <option>Weight Loss / Fat Stripping</option>
+                                    <option>Muscle Gain / Hypertrophy</option>
+                                    <option>Athletic Conditioning</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tell me about your current level</label>
+                                <textarea rows="4" required placeholder="I currently train 3 days a week..."></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width:100%; border:none;">Start My Journey</button>
+                        </form>
+                    </div>
+
+                    <div class="map-wrapper">
+                        <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">HQ Location</h3>
+                        <p style="color:var(--color-text-muted); margin-bottom:1.5rem;">Venice Beach, Los Angeles, CA. In-person sessions strictly by appointment only.</p>
+                        <!-- Venice Beach iframe embed -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105742.66228399581!2d-118.528434751433!3d33.992226871578496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bac9d117ad75%3A0xe7a50e908eeef0f6!2sVenice%2C%20Los%20Angeles%2C%20CA!5e0!3m2!1sen!2sus!4v1713400000000!5m2!1sen!2sus" height="380" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Feed Grid (3 col x 2 rows) -->
+        <section>
+            <div class="container" style="text-align:center; padding: 4rem 0 2rem 0;">
+                <h2 class="sec-title" style="font-size: 3rem;">Join The Pack on <span class="text-accent">Instagram</span></h2>
+            </div>
+            <div class="insta-feed">
+                <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop" alt="Gym training">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop" alt="Running tracks">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" alt="Heavy weights">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=800&auto=format&fit=crop" alt="Ropes conditioning">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop" alt="Dumbbells">
+                <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=800&auto=format&fit=crop" alt="Pull ups">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <style>
+                .footer-social-stats {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 2rem;
+                    margin-bottom: 2rem;
+                    color: var(--color-white);
+                }
+                .social-stat-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
+                .social-stat-item svg {
+                    color: var(--color-accent);
+                    width: 32px;
+                    height: 32px;
+                }
+                .social-stat-item span {
+                    font-family: var(--font-heading);
+                    font-size: 1.5rem;
+                    letter-spacing: 0.05em;
+                }
+                .social-stat-item small {
+                    font-size: 0.8rem;
+                    color: var(--color-text-muted);
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+            </style>
+            <div class="footer-social-stats">
+                <div class="social-stat-item">
+                    <!-- Instagram SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    <span>48.2K</span>
+                    <small>Instagram</small>
+                </div>
+                <div class="social-stat-item">
+                    <!-- TikTok SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    <span>127K</span>
+                    <small>TikTok</small>
+                </div>
+                <div class="social-stat-item">
+                    <!-- YouTube SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    <span>12.4K</span>
+                    <small>YouTube</small>
+                </div>
+                <div class="social-stat-item">
+                    <!-- Twitter/X SVG -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                    <span>31K</span>
+                    <small>Twitter</small>
+                </div>
+            </div>
+            <p style="color:var(--color-text-muted)">&copy; 2026 Jake Reynolds Coaching. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Inline Javascript for extreme portability -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    header.classList.remove('transparent');
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.add('transparent');
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                if(isMenuOpen) {
+                    mobileMenu.classList.add('active');
+                    document.body.style.overflow = 'hidden'; 
+                } else {
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            if(mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMenu);
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(isMenuOpen) toggleMenu();
+                });
+            });
+
+            // FAQ Accordion Logic
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-btn');
+                const answer = item.querySelector('.faq-answer');
+
+                btn.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Close all
+                    faqItems.forEach(faq => {
+                        faq.classList.remove('active');
+                        faq.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+
+                    // Open current if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
