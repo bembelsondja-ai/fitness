@@ -247,15 +247,15 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
-            object-position: center 30%;
+            object-position: center;
             z-index: -2;
-            filter: grayscale(100%) contrast(1.1);
+            filter: grayscale(80%) contrast(1.1);
         }
 
         .hero-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to right, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.4) 100%);
+            background: rgba(0,0,0,0.65);
             z-index: -1;
         }
 
@@ -519,6 +519,38 @@
             top: 1rem; right: 1rem;
             color: var(--color-bg-offset);
             width: 80px; height: 80px;
+            z-index: 0;
+        }
+
+        .t-stars {
+            color: #FACC15;
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .t-stars svg {
+            width: 20px; height: 20px;
+        }
+
+        .t-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .t-stats span {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
         .t-text {
@@ -552,7 +584,6 @@
             .t-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
-        /* Pricing */
         .pricing {
             background-color: var(--color-bg);
             text-align: center;
@@ -562,11 +593,72 @@
             margin-inline: auto;
         }
 
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--color-bg-darker);
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--color-accent);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        .save-badge {
+            background-color: rgba(227, 24, 55, 0.1);
+            color: var(--color-accent);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
         .price-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 2rem;
-            margin-top: 4rem;
+            margin-top: 3rem;
             text-align: left;
         }
 
@@ -598,15 +690,30 @@
 
         .price-val {
             font-size: 4rem;
-            margin-bottom: 2rem;
+            margin-bottom: 0.5rem;
             line-height: 1;
             color: var(--color-text);
+            transition: color var(--transition);
         }
         
         .price-val span {
             font-size: 1rem;
             color: var(--color-text-muted);
             font-family: var(--font-body);
+        }
+
+        .price-savings {
+            font-size: 0.9rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            height: 1.2rem;
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        
+        .price-card.annual .price-savings {
+            opacity: 1;
         }
 
         .price-card ul {
@@ -769,6 +876,92 @@
             filter: grayscale(0%);
         }
 
+        /* Quiz Section */
+        .quiz-section {
+            background-color: var(--color-bg-darker);
+            text-align: center;
+        }
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--color-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .quiz-step {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .quiz-step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .quiz-question {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .quiz-option {
+            background: var(--color-bg-offset);
+            border: 2px solid var(--color-bg-offset);
+            padding: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            border-radius: 4px;
+        }
+        .quiz-option:hover {
+            border-color: var(--color-accent);
+            background: var(--color-bg);
+        }
+        .quiz-result {
+            display: none;
+            text-align: center;
+        }
+        .quiz-result.active {
+            display: block;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Urgency Banner */
+        .urgency-banner {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            z-index: 10000;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+        }
+        .urgency-banner.show {
+            transform: translateY(0);
+        }
+        .urgency-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            position: absolute;
+            right: 1rem;
+        }
+
         /* Footer */
         footer {
             background-color: #000;
@@ -838,12 +1031,14 @@
     <main>
         <!-- Hero Section -->
         <section class="hero">
-            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000&auto=format&fit=crop" alt="Gym training environment" class="hero-bg">
+            <video class="hero-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2000&auto=format&fit=crop">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-man-working-out-in-the-gym-14406-large.mp4" type="video/mp4">
+            </video>
             <div class="hero-overlay"></div>
             
             <div class="container">
                 <div class="hero-content">
-                    <h1>Stop Wishing.<br><span class="text-accent">Start Training.</span></h1>
+                    <h1>Stop Wishing.<br><span style="color: var(--color-white);">Start Training.</span></h1>
                     <p>High-performance coaching for those who are serious about transforming their body and unlocking their true athletic potential.</p>
                     <div class="hero-actions">
                         <a href="#contact" class="btn">Start My Journey</a>
@@ -860,9 +1055,10 @@
         <section class="featured-logos">
             <div class="container featured-logos-grid" style="opacity: 0.5; filter: grayscale(100%);">
                 <span>Men's Health</span>
-                <span>GQ</span>
                 <span>Muscle & Fitness</span>
-                <span>Bodybuilding.com</span>
+                <span>GQ</span>
+                <span>Shape</span>
+                <span>Self Magazine</span>
             </div>
         </section>
 
@@ -870,16 +1066,62 @@
         <section class="stats">
             <div class="container stats-grid">
                 <div class="stat-item">
-                    <h3>200+</h3>
+                    <h3 class="anim-stat" data-target="200" data-format="+">0+</h3>
                     <p>Active Clients</p>
                 </div>
                 <div class="stat-item">
-                    <h3>8</h3>
+                    <h3 class="anim-stat" data-target="8" data-format="">0</h3>
                     <p>Years Experience</p>
                 </div>
                 <div class="stat-item">
-                    <h3>94%</h3>
+                    <h3 class="anim-stat" data-target="94" data-format="%">0%</h3>
                     <p>Success Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="section-pad quiz-section">
+            <div class="container">
+                <h2 class="sec-title">Find Your <span class="text-accent">Perfect Program</span></h2>
+                <p class="sec-subtitle">Answer 3 questions and get a custom recommendation.</p>
+                
+                <div class="quiz-container">
+                    <!-- Q1 -->
+                    <div class="quiz-step active" id="quiz-step-1">
+                        <div class="quiz-question">What's your main goal?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="nextQuiz(2)">Lose Weight & Burn Fat</div>
+                            <div class="quiz-option" onclick="nextQuiz(2)">Build Muscle & Strength</div>
+                            <div class="quiz-option" onclick="nextQuiz(2)">Run My First Marathon</div>
+                            <div class="quiz-option" onclick="nextQuiz(2)">General Fitness & Energy</div>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="quiz-step" id="quiz-step-2">
+                        <div class="quiz-question">Your current fitness level?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="nextQuiz(3)">Complete Beginner</div>
+                            <div class="quiz-option" onclick="nextQuiz(3)">Some Experience (1-2 years)</div>
+                            <div class="quiz-option" onclick="nextQuiz(3)">Intermediate (3+ years)</div>
+                            <div class="quiz-option" onclick="nextQuiz(3)">Advanced Athlete</div>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="quiz-step" id="quiz-step-3">
+                        <div class="quiz-question">How many days/week can you train?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="finishQuiz('Weight Loss')">2-3 days</div>
+                            <div class="quiz-option" onclick="finishQuiz('PRO Program')">4-5 days</div>
+                            <div class="quiz-option" onclick="finishQuiz('Elite 1-on-1')">6+ days (I'm committed)</div>
+                        </div>
+                    </div>
+                    <!-- Result -->
+                    <div class="quiz-result" id="quiz-result">
+                        <div class="quiz-question" style="color:var(--color-accent);">Assessment Complete</div>
+                        <p style="font-size:1.2rem; margin-bottom: 2rem;">Based on your goals, we recommend the <strong id="quiz-rec-text">PRO Program</strong>.</p>
+                        <a href="#contact" class="btn">Start My Journey &rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -975,9 +1217,19 @@
                     
                     <div class="t-card">
                         <svg class="t-quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                        <div class="t-stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="t-stats">
+                            <span>Lost 32 lbs</span>
+                            <span>In 10 weeks</span>
+                        </div>
                         <p class="t-text">"Jake's methodology is relentless. I dropped 32 pounds and completely reversed my pre-diabetic markers. It wasn't easy, but his online app and weekly check-ins kept me highly accountable."</p>
                         <div class="t-client">
-                            <!-- White man avatar 60x60 -->
                             <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=120&auto=format&fit=crop" alt="Mark Jenkins">
                             <h4>Mark Jenkins</h4>
                         </div>
@@ -985,9 +1237,19 @@
 
                     <div class="t-card">
                         <svg class="t-quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                        <p class="t-text">"I was stuck at the same bodyweight for two years. Jake rebuilt my lifting mechanics from the ground up and overhauled my macros. Gained 18lbs of solid muscle. Pure professional."</p>
+                        <div class="t-stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="t-stats">
+                            <span>Gained 18 lbs</span>
+                            <span>In 12 weeks</span>
+                        </div>
+                        <p class="t-text">"I was stuck at the same bodyweight for two years. Jake rebuilt my lifting mechanics from the ground up and overhauled my macros. Pure professional."</p>
                         <div class="t-client">
-                            <!-- Hispanic man avatar 60x60 -->
                             <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" alt="David Russo">
                             <h4>David Russo</h4>
                         </div>
@@ -995,11 +1257,21 @@
 
                     <div class="t-card">
                         <svg class="t-quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                        <p class="t-text">"I didn't think I could run a marathon at 45. The strength conditioning Jake provided prevented the usual knee injuries I struggled with. Outstanding coaching and deep knowledge."</p>
+                        <div class="t-stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="t-stats">
+                            <span>Lost 28 lbs</span>
+                            <span>In 10 weeks</span>
+                        </div>
+                        <p class="t-text">"I didn't think I could make such a radical transformation at 45. The strength conditioning Jake provided prevented the usual injuries I struggled with. Outstanding coaching."</p>
                         <div class="t-client">
-                            <!-- Black woman avatar 60x60 -->
-                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1eb4ce?q=80&w=120&auto=format&fit=crop" alt="Sarah Connor">
-                            <h4>Sarah Connor</h4>
+                            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=120&auto=format&fit=crop&crop=face" alt="Marcus Johnson">
+                            <h4>Marcus Johnson</h4>
                         </div>
                     </div>
 
@@ -1013,10 +1285,20 @@
                 <h2 class="sec-title">Select Your <span class="text-accent">Tier</span></h2>
                 <p class="sec-subtitle">No hidden fees. Just serious coaching for serious individuals.</p>
                 
+                <div class="pricing-toggle">
+                    <span>Monthly</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="pricing-toggle-btn">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Annual <span class="save-badge">Save 20%</span></span>
+                </div>
+
                 <div class="price-grid">
                     <div class="price-card">
                         <h3 class="price-name">Starter</h3>
-                        <div class="price-val">$97<span>/month</span></div>
+                        <div class="price-val" data-monthly="97" data-annual="77">$97<span>/month</span></div>
+                        <div class="price-savings" data-save="240"></div>
                         <ul>
                             <li>Custom Training App Access</li>
                             <li>Monthly Workout Updates</li>
@@ -1028,7 +1310,8 @@
                     
                     <div class="price-card featured">
                         <h3 class="price-name">Pro</h3>
-                        <div class="price-val text-accent">$197<span>/month</span></div>
+                        <div class="price-val text-accent" data-monthly="197" data-annual="157">$197<span>/month</span></div>
+                        <div class="price-savings" data-save="480"></div>
                         <ul>
                             <li>Custom Training App Access</li>
                             <li>Weekly Programming Adjustments</li>
@@ -1041,7 +1324,8 @@
 
                     <div class="price-card">
                         <h3 class="price-name">Elite 1-on-1</h3>
-                        <div class="price-val">$497<span>/month</span></div>
+                        <div class="price-val" data-monthly="497" data-annual="397">$497<span>/month</span></div>
+                        <div class="price-savings" data-save="1200"></div>
                         <ul>
                             <li>In-Person LA Sessions Available</li>
                             <li>Daily Accountability Checking</li>
@@ -1289,7 +1573,90 @@
                     }
                 });
             });
+
+            // Animated Stats
+            const statsObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const stat = entry.target;
+                        if (!stat.classList.contains('animated')) {
+                            stat.classList.add('animated');
+                            const target = parseFloat(stat.getAttribute('data-target'));
+                            const formatStr = stat.getAttribute('data-format') || '';
+                            let startTimestamp = null;
+                            const duration = 2000;
+                            const step = (timestamp) => {
+                                if (!startTimestamp) startTimestamp = timestamp;
+                                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                                const easeOut = progress * (2 - progress);
+                                const val = easeOut * target;
+                                stat.innerText = Math.floor(val) + formatStr;
+                                if (progress < 1) {
+                                    window.requestAnimationFrame(step);
+                                } else {
+                                    stat.innerText = target + formatStr;
+                                }
+                            };
+                            window.requestAnimationFrame(step);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.anim-stat').forEach(stat => statsObserver.observe(stat));
+
+            // Pricing Toggle
+            const toggleBtn = document.getElementById('pricing-toggle-btn');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('change', (e) => {
+                    const isAnnual = e.target.checked;
+                    document.querySelectorAll('.price-card').forEach(card => {
+                        const priceVal = card.querySelector('.price-val');
+                        const priceSav = card.querySelector('.price-savings');
+                        
+                        if (isAnnual) {
+                            card.classList.add('annual');
+                            priceVal.innerHTML = '$' + priceVal.getAttribute('data-annual') + '<span>/month</span>';
+                            priceSav.innerText = `Save $${priceSav.getAttribute('data-save')}/year`;
+                        } else {
+                            card.classList.remove('annual');
+                            priceVal.innerHTML = '$' + priceVal.getAttribute('data-monthly') + '<span>/month</span>';
+                            priceSav.innerText = '';
+                        }
+                    });
+                });
+            }
+
+            // Urgency Banner
+            setTimeout(() => {
+                const banner = document.getElementById('urgency-banner');
+                if (banner) banner.classList.add('show');
+            }, 5000);
+
+            const urgencyClose = document.getElementById('urgency-close');
+            if(urgencyClose) {
+                urgencyClose.addEventListener('click', () => {
+                    document.getElementById('urgency-banner').classList.remove('show');
+                });
+            }
         });
+
+        // Quiz Logic
+        function nextQuiz(step) {
+            document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('quiz-step-' + step).classList.add('active');
+        }
+
+        function finishQuiz(result) {
+            document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('quiz-rec-text').innerText = result;
+            document.getElementById('quiz-result').classList.add('active');
+        }
     </script>
+
+    <!-- Urgency Banner -->
+    <div class="urgency-banner" id="urgency-banner">
+        <span>⚡ Only 3 coaching spots left this month</span>
+        <button class="urgency-close" id="urgency-close">✕</button>
+    </div>
 </body>
 </html>
